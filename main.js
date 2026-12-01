@@ -119,7 +119,7 @@
 
   /* ============================ TEXTOS EN INGLÉS ============================ */
   const EN = {
-    "skip": "Skip to content",
+    "skip": "Skip to content", "theme.blue": "Blue", "theme.red": "Red",
     "nav.method": "Method", "nav.cases": "Cases", "nav.training": "Training", "nav.path": "Background", "nav.contact": "Contact",
     "hero.where": "Bogotá, Colombia. Open to internships and a first role.",
     "hero.role": "SOC analyst and digital forensics in training",
@@ -242,7 +242,25 @@
     });
     $("lang").textContent = lang === "en" ? "ES" : "EN";
     renderFeature(); renderCases(); renderRest();
+    if (typeof paintThemeButton === "function") paintThemeButton();
   }
+
+  // Tema: rojo y negro (por defecto) o azul y negro
+  const ROOT = document.documentElement;
+  function paintThemeButton() {
+    const azul = ROOT.dataset.theme === "azul";
+    const key = azul ? "theme.red" : "theme.blue";
+    const label = lang === "en" ? EN[key] : (azul ? "Rojo" : "Azul");
+    const b = $("theme");
+    b.querySelector("span").textContent = label;
+    b.setAttribute("aria-label", lang === "en" ? `Switch to ${label.toLowerCase()} and black` : `Cambiar a ${label.toLowerCase()} y negro`);
+  }
+  $("theme").addEventListener("click", () => {
+    const azul = ROOT.dataset.theme !== "azul";
+    if (azul) ROOT.dataset.theme = "azul"; else delete ROOT.dataset.theme;
+    try { localStorage.setItem("tema", azul ? "azul" : "rojo"); } catch (e) {}
+    paintThemeButton();
+  });
 
   $("lang").addEventListener("click", () => {
     lang = lang === "en" ? "es" : "en";
