@@ -17,7 +17,7 @@
     status: "done", kind: "academic", year: "2026",
     es: {
       t: "Preservación y validación probatoria de la evidencia digital en fraudes por suplantación en Colombia",
-      sum: "Proyecto de grado (artículo científico y trabajo de grado en normas APA) en la Universidad Sergio Arboleda.",
+      sum: "Trabajo de grado (documento investigativo en normas APA) de la Tecnología en Criminalística, Universidad Sergio Arboleda.",
       q: "¿Se preservó la evidencia digital de forma que pudiera probar el fraude ante una autoridad?",
       how: "Revisión documental de tres casos públicos: la Sentencia T-360 de 2022, consultas de la Liga de Consumidores UPB Montería (2019–2021) y un estudio del sector telecomunicaciones (Beltrán Meléndez et al., 2024), contrastados con la Ley 527 de 1999, la Ley 2157 de 2021 y la Ley 2573 de 2026.",
       found: "En ningún caso se documentaron hashes, imágenes forenses ni cadena de custodia, y la coincidencia biométrica por sí sola no bastó para probar la autenticidad.",
@@ -25,7 +25,7 @@
     },
     en: {
       t: "Preservation and evidentiary validation of digital evidence in identity-theft fraud in Colombia",
-      sum: "Degree project (scientific article and APA degree paper) at Universidad Sergio Arboleda.",
+      sum: "Degree research paper (APA style) for the Criminalistics Technology program at Universidad Sergio Arboleda.",
       q: "Was the digital evidence preserved in a way that could prove the fraud before an authority?",
       how: "Document review of three public cases: Constitutional Court ruling T-360/2022, consumer-league queries at UPB Montería (2019–2021) and a telecom-sector study (Beltrán Meléndez et al., 2024), checked against Laws 527/1999, 2157/2021 and 2573/2026.",
       found: "No case documented hashes, forensic images or chain of custody, and a biometric match alone did not prove authenticity.",
@@ -80,8 +80,8 @@
     },
     {
       tag: "legal", status: "plan", kind: "own",
-      es: { t: "Guía de preservación de evidencia para víctimas", d: "Continuación del proyecto de grado: cómo guardar capturas, mensajes y extractos sin dañar su valor probatorio, con plantillas de registro de custodia." },
-      en: { t: "Evidence preservation guide for victims", d: "Follow-up to the degree project: how to keep screenshots, messages and statements without damaging their evidentiary value, with custody-log templates." },
+      es: { t: "Guía de preservación de evidencia para víctimas", d: "Continuación del trabajo de grado: cómo guardar capturas, mensajes y extractos sin dañar su valor probatorio, con plantillas de registro de custodia." },
+      en: { t: "Evidence preservation guide for victims", d: "Follow-up to my degree research paper: how to keep screenshots, messages and statements without damaging their evidentiary value, with custody-log templates." },
       tools: [{ es: "Cadena de custodia", en: "Chain of custody" }, { es: "Plantillas", en: "Templates" }], link: "",
     },
   ];
