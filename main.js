@@ -106,7 +106,7 @@
 
   const TIMELINE = [
     { when: "2024 – 2026", es: { t: "Tecnología en Criminalística", w: "Universidad Sergio Arboleda", d: "Énfasis en forense digital, delitos informáticos y cadena de custodia." }, en: { t: "Criminalistics Technology", w: "Universidad Sergio Arboleda", d: "Focus on digital forensics, cybercrime and chain of custody." } },
-    { when: "2024", es: { t: "Analista de datos", w: "Cyberabogado, 1 mes", d: "Análisis de información de casos reales para soporte legal, con apoyo en tareas forenses: adquisición de imágenes de disco, preservación de evidencia con cadena de custodia y bitácoras técnicas." }, en: { t: "Data analyst", w: "Cyberabogado, 1 month", d: "Analysis of real-case information for legal support, assisting with forensic tasks: disk image acquisition, evidence preservation with chain of custody, and technical logs." } },
+    { when: "2024", es: { t: "Analista de datos", w: "Cyberabogado, 1 mes", d: "Análisis y organización de la información de casos para soporte legal, y elaboración de reportes y bitácoras técnicas." }, en: { t: "Data analyst", w: "Cyberabogado, 1 month", d: "Analysis and organization of case information for legal support, plus technical reports and logs." } },
     { when: "2021 – 2025", es: { t: "Formación complementaria", w: "SENA y Progenios", d: "Controles de seguridad, redes, auditoría informática, protección de datos e ISO 27001." }, en: { t: "Additional training", w: "SENA and Progenios", d: "Security controls, networking, IT auditing, data protection and ISO 27001." } },
   ];
 
@@ -251,6 +251,11 @@
     const azul = ROOT.dataset.theme === "azul";
     const key = azul ? "theme.red" : "theme.blue";
     const label = lang === "en" ? EN[key] : (azul ? "Rojo" : "Azul");
+    const icon = $("favicon");
+    if (icon) {
+      icon.dataset.base = icon.dataset.base || icon.getAttribute("href");
+      icon.setAttribute("href", azul ? icon.dataset.base.replace("favicon.svg", "favicon-azul.svg") : icon.dataset.base);
+    }
     const b = $("theme");
     b.querySelector("span").textContent = label;
     b.setAttribute("aria-label", lang === "en" ? `Switch to ${label.toLowerCase()} and black` : `Cambiar a ${label.toLowerCase()} y negro`);
