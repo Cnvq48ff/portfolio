@@ -269,6 +269,8 @@ p { margin: 0; }
 .links .mail { flex-basis: 100%; }
 .links .mail a { font-size: clamp(1.4rem, 3.6vw, 2.4rem); }
 .links .pending { flex-basis: 100%; color: var(--muted); }
+.links .noted { display: flex; flex-direction: column; gap: .2rem; }
+.links .note { font: 400 .95rem/1.35 var(--text); color: var(--muted); max-width: 30ch; }
 
 .foot { padding: 2rem var(--pad); color: var(--muted); font-size: .9rem; }
 .foot p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; }

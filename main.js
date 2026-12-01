@@ -4,8 +4,9 @@
      ni documento de identidad: este sitio es público. */
   const CONTACT = {
     email: "cnvq3036@proton.me",
-    linkedin: "https://www.linkedin.com/in/cristian-vaca-quiroga-44b29a3a4/",
+    linkedin: "https://www.linkedin.com/in/cristian-vaca-quiroga-44b29a3a4",
     github: "https://github.com/Cnvq48ff",
+    githubNote: { es: "Hack It Sec, cuenta de contenido de ciberseguridad que fundé", en: "Hack It Sec, the cybersecurity content account I founded" },
     telegram: "",                               // "https://t.me/usuario" (sin mostrar el número)
     signal: "",                                 // enlace de nombre de usuario de Signal (sin mostrar el número)
     tryhackme: "",                              // perfil público de TryHackMe
@@ -229,7 +230,9 @@
     const L = [];
     if (CONTACT.email) L.push(`<li class="mail"><a href="mailto:${esc(CONTACT.email)}">${esc(CONTACT.email)}</a></li>`);
     for (const [k, label] of [["linkedin", "LinkedIn"], ["github", "GitHub"], ["telegram", "Telegram"], ["signal", "Signal"], ["tryhackme", "TryHackMe"], ["letsdefend", "LetsDefend"]]) {
-      const u = safeUrl(CONTACT[k]); if (u) L.push(`<li><a href="${esc(u)}" rel="noopener me">${label}</a></li>`);
+      const u = safeUrl(CONTACT[k]); if (!u) continue;
+      const note = CONTACT[k + "Note"];
+      L.push(`<li${note ? ' class="noted"' : ""}><a href="${esc(u)}" rel="noopener me">${label}</a>${note ? `<span class="note">${esc(note[lang])}</span>` : ""}</li>`);
     }
     const cv = safeUrl(CONTACT.cv); if (cv) L.push(`<li><a href="${esc(cv)}">${esc(t.cv)}</a></li>`);
     if (!CONTACT.email && !CONTACT.linkedin) L.push(`<li class="pending">${esc(t.pending)}</li>`);
