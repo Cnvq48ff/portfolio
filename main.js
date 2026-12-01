@@ -149,7 +149,7 @@
       lab: "Laboratorio", own: "Propio", academic: "Académico", work: "Laboral",
       q: "Pregunta", how: "Método", found: "Hallazgo", why: "Por qué importa",
       see: "Ver más", verify: "Verificar", cdone: "Obtenida", cwip: "En preparación", cplan: "Planeada",
-      email: "Correo", cv: "Hoja de vida en PDF", pending: "Pronto agregaré correo y LinkedIn. Mientras tanto, encuéntrame en GitHub.",
+      email: "Correo", copy: "Copiar", copied: "Copiado", cv: "Hoja de vida en PDF", pending: "Pronto agregaré correo y LinkedIn. Mientras tanto, encuéntrame en GitHub.",
     },
     en: {
       all: "All", soc: "SOC", dfir: "DFIR", legal: "Legal", tools: "Tools", infra: "Infrastructure",
@@ -157,8 +157,24 @@
       lab: "Lab", own: "Personal", academic: "Academic", work: "Work",
       q: "Question", how: "Method", found: "Finding", why: "Why it matters",
       see: "Read more", verify: "Verify", cdone: "Earned", cwip: "Preparing", cplan: "Planned",
-      email: "Email", cv: "Résumé (PDF)", pending: "Email and LinkedIn coming soon. Meanwhile, find me on GitHub.",
+      email: "Email", copy: "Copy", copied: "Copied", cv: "Résumé (PDF)", pending: "Email and LinkedIn coming soon. Meanwhile, find me on GitHub.",
     },
+  };
+
+  /* Logos oficiales (Simple Icons, monocromos para seguir el color del tema) y sobre de correo propio */
+  const ICONS = {
+    email: `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>`,
+    github: `<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>`,
+    telegram: `<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>`,
+    signal: `<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 0q-.934 0-1.83.139l.17 1.111a11 11 0 0 1 3.32 0l.172-1.111A12 12 0 0 0 12 0M9.152.34A12 12 0 0 0 5.77 1.742l.584.961a10.8 10.8 0 0 1 3.066-1.27zm5.696 0-.268 1.094a10.8 10.8 0 0 1 3.066 1.27l.584-.962A12 12 0 0 0 14.848.34M12 2.25a9.75 9.75 0 0 0-8.539 14.459c.074.134.1.292.064.441l-1.013 4.338 4.338-1.013a.62.62 0 0 1 .441.064A9.7 9.7 0 0 0 12 21.75c5.385 0 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25m-7.092.068a12 12 0 0 0-2.59 2.59l.909.664a11 11 0 0 1 2.345-2.345zm14.184 0-.664.909a11 11 0 0 1 2.345 2.345l.909-.664a12 12 0 0 0-2.59-2.59M1.742 5.77A12 12 0 0 0 .34 9.152l1.094.268a10.8 10.8 0 0 1 1.269-3.066zm20.516 0-.961.584a10.8 10.8 0 0 1 1.27 3.066l1.093-.268a12 12 0 0 0-1.402-3.383M.138 10.168A12 12 0 0 0 0 12q0 .934.139 1.83l1.111-.17A11 11 0 0 1 1.125 12q0-.848.125-1.66zm23.723.002-1.111.17q.125.812.125 1.66c0 .848-.042 1.12-.125 1.66l1.111.172a12.1 12.1 0 0 0 0-3.662M1.434 14.58l-1.094.268a12 12 0 0 0 .96 2.591l-.265 1.14 1.096.255.36-1.539-.188-.365a10.8 10.8 0 0 1-.87-2.35m21.133 0a10.8 10.8 0 0 1-1.27 3.067l.962.584a12 12 0 0 0 1.402-3.383zm-1.793 3.848a11 11 0 0 1-2.345 2.345l.664.909a12 12 0 0 0 2.59-2.59zm-19.959 1.1L.357 21.48a1.8 1.8 0 0 0 2.162 2.161l1.954-.455-.256-1.095-1.953.455a.675.675 0 0 1-.81-.81l.454-1.954zm16.832 1.769a10.8 10.8 0 0 1-3.066 1.27l.268 1.093a12 12 0 0 0 3.382-1.402zm-10.94.213-1.54.36.256 1.095 1.139-.266c.814.415 1.683.74 2.591.961l.268-1.094a10.8 10.8 0 0 1-2.35-.869zm3.634 1.24-.172 1.111a12.1 12.1 0 0 0 3.662 0l-.17-1.111q-.812.125-1.66.125a11 11 0 0 1-1.66-.125"/></svg>`,
+    linkedin: `<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>`,
+  };
+  const CARD = {
+    email: { es: "Correo", en: "Email", sub: { es: "La forma más rápida de contactarme", en: "The fastest way to reach me" } },
+    linkedin: { es: "LinkedIn", en: "LinkedIn", handle: "Cristian Vaca Quiroga", sub: { es: "Perfil profesional", en: "Professional profile" } },
+    github: { es: "GitHub", en: "GitHub" },
+    telegram: { es: "Telegram", en: "Telegram", sub: { es: "Mensaje directo", en: "Direct message" } },
+    signal: { es: "Signal", en: "Signal", sub: { es: "Mensaje cifrado", en: "Encrypted message" } },
   };
 
   /* ================================ RENDER ================================ */
@@ -228,13 +244,21 @@
     $("tools").innerHTML = TOOLS.map((g) => `<div><h4>${esc(g[lang])}</h4><p>${g.items.map(esc).join(", ")}</p></div>`).join("");
 
     const L = [];
-    if (CONTACT.email) L.push(`<li class="mail"><a href="mailto:${esc(CONTACT.email)}">${esc(CONTACT.email)}</a></li>`);
-    for (const [k, label] of [["linkedin", "LinkedIn"], ["github", "GitHub"], ["telegram", "Telegram"], ["signal", "Signal"], ["tryhackme", "TryHackMe"], ["letsdefend", "LetsDefend"]]) {
-      const u = safeUrl(CONTACT[k]); if (!u) continue;
-      const note = CONTACT[k + "Note"];
-      L.push(`<li${note ? ' class="noted"' : ""}><a href="${esc(u)}" rel="noopener me">${label}</a>${note ? `<span class="note">${esc(note[lang])}</span>` : ""}</li>`);
-    }
-    const cv = safeUrl(CONTACT.cv); if (cv) L.push(`<li><a href="${esc(cv)}">${esc(t.cv)}</a></li>`);
+    const handleOf = (k, u) => k === "email" ? CONTACT.email : (CARD[k].handle || "@" + u.replace(/\/+$/, "").split("/").pop());
+    const keys = ["email", "linkedin", "github", "telegram", "signal"].filter((k) => k === "email" ? CONTACT.email : safeUrl(CONTACT[k]));
+    keys.forEach((k, i) => {
+      const c = CARD[k], u = k === "email" ? "mailto:" + CONTACT.email : safeUrl(CONTACT[k]);
+      const sub = CONTACT[k + "Note"] || c.sub;
+      const ext = k === "email" ? "" : ' rel="noopener me"';
+      L.push(`<li class="card c-${k}">
+        <span class="c-icon">${ICONS[k]}</span>
+        <p class="c-label"><span class="c-no">${String(i + 1).padStart(2, "0")}</span>${esc(c[lang])}</p>
+        <a class="c-link" href="${esc(u)}"${ext}>${esc(handleOf(k, u))}</a>
+        ${sub ? `<p class="c-sub">${esc(sub[lang])}</p>` : ""}
+        ${k === "email" ? `<button class="c-copy" type="button" data-copy="${esc(CONTACT.email)}">${esc(t.copy)}</button>` : '<span class="c-arrow" aria-hidden="true">↗</span>'}
+      </li>`);
+    });
+    const cv = safeUrl(CONTACT.cv); if (cv) L.push(`<li class="card c-cv"><p class="c-label">PDF</p><a class="c-link" href="${esc(cv)}">${esc(t.cv)}</a><span class="c-arrow" aria-hidden="true">↓</span></li>`);
     if (!CONTACT.email && !CONTACT.linkedin) L.push(`<li class="pending">${esc(t.pending)}</li>`);
     $("links").innerHTML = L.join("");
   }
@@ -270,6 +294,19 @@
     if (azul) ROOT.dataset.theme = "azul"; else delete ROOT.dataset.theme;
     try { localStorage.setItem("tema", azul ? "azul" : "rojo"); } catch (e) {}
     paintThemeButton();
+  });
+
+  $("links").addEventListener("click", (e) => {
+    const b = e.target.closest(".c-copy"); if (!b) return;
+    const done = () => { b.textContent = UI[lang].copied; b.classList.add("ok"); setTimeout(() => { b.textContent = UI[lang].copy; b.classList.remove("ok"); }, 1800); };
+    const legacy = () => {
+      const ta = document.createElement("textarea");
+      ta.value = b.dataset.copy; ta.setAttribute("readonly", ""); ta.className = "sr-copy";
+      document.body.appendChild(ta); ta.select();
+      let ok = false; try { ok = document.execCommand("copy"); } catch (err) {}
+      ta.remove(); if (ok) done(); else window.location.href = "mailto:" + b.dataset.copy;
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(b.dataset.copy).then(done, legacy); else legacy();
   });
 
   $("lang").addEventListener("click", () => {

@@ -264,13 +264,40 @@ p { margin: 0; }
 /* contacto */
 .contact { background: var(--sheet); }
 .contact > p { max-width: 58ch; margin-bottom: 2rem; }
-.links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .75rem 2rem; align-items: baseline; }
-.links a { font: 700 clamp(1.2rem, 2.4vw, 1.6rem)/1.2 var(--display); font-stretch: 112%; }
-.links .mail { flex-basis: 100%; }
-.links .mail a { font-size: clamp(1.4rem, 3.6vw, 2.4rem); }
-.links .pending { flex-basis: 100%; color: var(--muted); }
-.links .noted { display: flex; flex-direction: column; gap: .2rem; }
-.links .note { font: 400 .95rem/1.35 var(--text); color: var(--muted); max-width: 30ch; }
+.links { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; max-width: 56rem; }
+@media (max-width: 640px) { .links { grid-template-columns: 1fr; } }
+.links .pending { grid-column: 1 / -1; color: var(--muted); }
+
+/* tarjetas de contacto: etiquetas de evidencia numeradas */
+.card {
+  position: relative; display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "icon label act" "link link link" "sub sub sub";
+  align-items: center; gap: .35rem .9rem; padding: 1.25rem 1.3rem 1.3rem;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 14px;
+  transition: border-color .2s, transform .2s, box-shadow .2s;
+}
+.card::before { content: ""; position: absolute; left: 0; top: 1.1rem; bottom: 1.1rem; width: 3px; border-radius: 0 3px 3px 0; background: var(--accent); opacity: .85; }
+.card:hover, .card:focus-within { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 10px 28px -14px var(--accent); }
+.c-icon { grid-area: icon; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 10px; background: var(--accent-soft); color: var(--accent); }
+.c-icon svg { width: 1.3rem; height: 1.3rem; }
+.c-label { grid-area: label; margin: 0; font: 650 .78rem/1 var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.c-no { color: var(--accent); margin-right: .6em; font-variant-numeric: tabular-nums; }
+.c-link { grid-area: link; margin-top: .55rem; font: 700 1.15rem/1.25 var(--display); font-stretch: 108%; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+.c-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.c-link:focus-visible { outline: none; }
+.card:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
+.c-sub { grid-area: sub; margin: 0; font: 400 .92rem/1.4 var(--text); color: var(--muted); }
+.c-arrow { grid-area: act; justify-self: end; font: 600 1.15rem/1 var(--display); color: var(--muted); transition: color .2s, transform .2s; }
+.card:hover .c-arrow { color: var(--accent); transform: translate(2px, -2px); }
+.c-copy {
+  grid-area: act; justify-self: end; position: relative; z-index: 1; cursor: pointer;
+  font: 650 .78rem/1 var(--display); letter-spacing: .06em; text-transform: uppercase;
+  padding: .5rem .75rem; border-radius: 999px; border: 1px solid var(--line); background: var(--sheet); color: var(--ink);
+}
+.c-copy:hover { border-color: var(--accent); color: var(--accent); }
+.c-copy.ok { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.c-email { grid-column: 1 / -1; }
+.c-email .c-link { font-size: clamp(1.3rem, 3.2vw, 2rem); }
+@media (prefers-reduced-motion: reduce) { .card, .c-arrow { transition: none; } .card:hover { transform: none; } }
 
 .foot { padding: 2rem var(--pad); color: var(--muted); font-size: .9rem; }
 .foot p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; }
@@ -307,3 +334,5 @@ p { margin: 0; }
   body { background: #fff; color: #000; }
   .band, .hero { border: 0; padding: 1.5rem 0; min-height: 0; }
 }
+
+.sr-copy { position: fixed; top: 0; left: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
