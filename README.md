@@ -1,24 +1,23 @@
-# Portafolio · Cristian Vaca (DFIR / SOC)
+# Portafolio · Cristian Vaca (SOC / DFIR)
 
-Sitio estático: `index.html`, `styles.css`, `main.js`. Sin backend, sin base de datos, sin cookies.
+Sitio estático publicado en https://vacadfir.dpdns.org (Cloudflare Pages, despliegue automático desde `main`).
 
 ## Editar contenido
-Todo está al inicio de `main.js`:
-- `CONTACT`: correo, GitHub, LinkedIn, TryHackMe y ruta al PDF de la hoja de vida (vacío = no se muestra).
-- `PROJECTS`: cada proyecto con `status` (`ok` publicado, `wip` en curso, `plan` planeado), textos ES/EN, etiquetas y `link`.
-- `PATHS`, `CERTS`, `SKILLS`: formación, certificaciones y herramientas.
-Los textos fijos en inglés están en el objeto `EN`.
+Todo el contenido está al inicio de `main.js`:
+- `CONTACT`: correo, LinkedIn, GitHub, TryHackMe, LetsDefend y PDF de la hoja de vida. Vacío = no se muestra.
+- `FEATURE`: el caso destacado (pregunta, método, hallazgo, por qué importa).
+- `CASES`: registro de casos. `status`: done, live, wip, plan. `kind`: lab, own, academic, work.
+- `PATHS`, `CERTS` (con `verify` = enlace público de verificación), `TIMELINE`, `TOOLS`.
+- Los textos fijos en inglés están en `EN`; los de la interfaz en `UI`.
 
-## Publicar en Cloudflare Pages (gratis, 24/7)
-1. Crea un repositorio en GitHub (p. ej. `portfolio`) y sube estos archivos.
-2. En Cloudflare: Workers & Pages → Create → Pages → Connect to Git → elige el repo.
-3. Framework preset: **None**. Build command: vacío. Output directory: `/`.
-4. Deploy. Queda en `https://<proyecto>.pages.dev`. Un dominio propio es opcional.
+## Publicar
+`./publicar.sh` (commit + push). Cloudflare despliega en menos de un minuto.
+
+## Diseño
+Concepto: fuente de luz alterna (ALS) de laboratorio forense. Dos temas: rojo y negro (por defecto) y azul y negro, con el botón junto al de idioma (se recuerda en el navegador; `theme.js` lo aplica antes de pintar). Ámbar = solo lo que está en curso.
+Tipografías Archivo y Literata alojadas en `fonts/` (SIL Open Font License).
 
 ## Seguridad
-- `_headers` aplica CSP estricta (solo scripts propios, sin estilos en línea), HSTS, anti-iframe, `nosniff`, `Referrer-Policy` y `Permissions-Policy`.
-  Compruébalo en https://securityheaders.com y https://observatory.mozilla.org.
-- No hay servidor que comprometer: lo que se protege son las cuentas. Activa 2FA (app o llave) en GitHub y Cloudflare.
-- En GitHub: rama `main` protegida y Dependabot activado (aunque no hay dependencias).
-- No publiques teléfono, dirección ni documento de identidad. Para el correo usa uno dedicado.
-- Writeups: sin flags ni respuestas de rooms activos.
+- `_headers`: CSP estricta (solo recursos del propio sitio, sin estilos ni scripts en línea), HSTS, anti-iframe, nosniff, Referrer-Policy, Permissions-Policy.
+- Sin terceros: ni fuentes externas, ni analítica, ni cookies.
+- No publicar teléfono, dirección, documento de identidad, ni respuestas o flags de plataformas de entrenamiento.
