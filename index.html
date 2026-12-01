@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cristian Vaca · DFIR y SOC</title>
+<meta name="description" content="Portafolio de Cristian Nicolás Vaca Quiroga: forense digital, análisis SOC e investigación con rigor legal. Bogotá, Colombia.">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Saltar al contenido</a>
+
+<header class="top">
+  <a class="brand" href="#inicio">CV<span>·</span>DFIR</a>
+  <nav class="nav scroll" aria-label="Secciones">
+    <a href="#enfoque" data-i18n="nav.focus">Enfoque</a>
+    <a href="#proyectos" data-i18n="nav.projects">Proyectos</a>
+    <a href="#formacion" data-i18n="nav.training">Formación</a>
+    <a href="#experiencia" data-i18n="nav.exp">Experiencia</a>
+    <a href="#contacto" data-i18n="nav.contact">Contacto</a>
+  </nav>
+  <button class="lang" id="lang" type="button" aria-label="Cambiar idioma / Switch language">EN</button>
+</header>
+
+<main id="main">
+<!-- ============ HERO: expediente de evidencia ============ -->
+<section class="band hero" id="inicio">
+  <div class="hero-text">
+    <p class="kicker" data-i18n="hero.kicker">Bogotá, Colombia · Criminalística · Ciberseguridad</p>
+    <h1>Cristian Nicolás Vaca Quiroga</h1>
+    <p class="role" data-i18n="hero.role">Analista SOC y forense digital en formación</p>
+    <p class="lead" data-i18n="hero.lead">Investigo incidentes como se investiga una escena: evidencia preservada, cadena de custodia documentada y conclusiones que se sostienen ante un juez. Estudio Tecnología en Criminalística y me preparo para roles SOC Tier 1/2 y DFIR.</p>
+    <div class="cta">
+      <a class="btn primary" href="#proyectos" data-i18n="hero.cta1">Ver proyectos</a>
+      <a class="btn" href="#contacto" data-i18n="hero.cta2">Contactar</a>
+    </div>
+  </div>
+
+  <figure class="evidence" aria-label="Diagrama de cadena de custodia digital">
+    <svg viewBox="0 0 420 470" role="img" aria-hidden="true">
+      <defs>
+        <linearGradient id="bag" x1="0" y1="0" x2="1" y2="1">
+          <stop class="sv7" offset="0"/><stop class="sv8" offset="1"/>
+        </linearGradient>
+        <linearGradient id="disk" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3a3d44"/><stop offset="1" stop-color="#16171b"/>
+        </linearGradient>
+      </defs>
+      <ellipse class="sv5" cx="210" cy="448" rx="170" ry="14"/>
+      <!-- bolsa de evidencia -->
+      <rect class="sv10" x="40" y="40" width="340" height="396" rx="18" fill="url(#bag)" stroke-width="2"/>
+      <rect class="sv3" x="40" y="40" width="340" height="44" rx="18"/>
+      <rect class="sv3" x="40" y="66" width="340" height="18"/>
+      <g class="sv4" opacity=".85">
+        <rect x="60" y="56" width="8" height="12"/><rect x="74" y="56" width="4" height="12"/><rect x="84" y="56" width="10" height="12"/>
+        <rect x="100" y="56" width="4" height="12"/><rect x="110" y="56" width="6" height="12"/><rect x="122" y="56" width="10" height="12"/>
+      </g>
+      <text x="360" y="68" text-anchor="end" class="sv4 svg-label" data-i18n="svg.tag">EVIDENCIA · E-001</text>
+      <!-- disco dentro de la bolsa -->
+      <g transform="translate(120 112) rotate(-6 90 70)">
+        <rect width="180" height="130" rx="10" fill="url(#disk)" stroke="#55585f"/>
+        <circle cx="90" cy="64" r="44" fill="#22242a" stroke="#4a4d55"/>
+        <circle cx="90" cy="64" r="8" fill="#7a7d85"/>
+        <path class="sv9" d="M90 64 L150 30" stroke-width="5" stroke-linecap="round"/>
+        <rect x="12" y="110" width="60" height="10" rx="2" fill="#2f3137"/>
+      </g>
+      <!-- etiqueta de cadena de custodia -->
+      <g transform="translate(66 276)">
+        <rect class="sv6" width="288" height="140" rx="8"/>
+        <text x="16" y="26" class="sv1 svg-title" data-i18n="svg.title">Cadena de custodia</text>
+        <g class="sv2 svg-row">
+          <text x="16" y="52" data-i18n="svg.r1">Adquisición</text><text x="272" y="52" text-anchor="end">FTK Imager</text>
+          <text x="16" y="74" data-i18n="svg.r2">Integridad</text><text x="272" y="74" text-anchor="end" class="sv0 mono">SHA-256 ✓</text>
+          <text x="16" y="96" data-i18n="svg.r3">Análisis</text><text x="272" y="96" text-anchor="end">Autopsy · Volatility</text>
+          <text x="16" y="118" data-i18n="svg.r4">Informe</text><text x="272" y="118" text-anchor="end" data-i18n="svg.r4v">Soporte legal</text>
+        </g>
+        <line class="sv10" x1="16" y1="60" x2="272" y2="60"/><line class="sv10" x1="16" y1="82" x2="272" y2="82"/><line class="sv10" x1="16" y1="104" x2="272" y2="104"/>
+      </g>
+    </svg>
+    <figcaption class="hash" data-i18n="hero.hash">Así documento cada evidencia: adquisición, hash, análisis e informe.</figcaption>
+  </figure>
+</section>
+
+<!-- ============ ENFOQUE ============ -->
+<section class="band alt" id="enfoque">
+  <h2 data-i18n="focus.title">La forense digital también es un proceso legal</h2>
+  <p class="intro" data-i18n="focus.intro">Mi formación une ciberseguridad técnica con criminalística y derecho. Eso cambia cómo trabajo: cada hallazgo tiene que ser reproducible y cada paso, defendible.</p>
+  <div class="grid3">
+    <article class="pillar">
+      <h3 data-i18n="focus.p1.t">Detectar</h3>
+      <p data-i18n="focus.p1.d">Triage de alertas en SIEM, análisis de logs de endpoint y web, detección de phishing y C2, mapeo a MITRE ATT&amp;CK y Cyber Kill Chain.</p>
+    </article>
+    <article class="pillar">
+      <h3 data-i18n="focus.p2.t">Preservar</h3>
+      <p data-i18n="focus.p2.d">Adquisición de imágenes forenses, verificación de integridad por hash y gestión de la cadena de custodia digital desde la incautación hasta el informe.</p>
+    </article>
+    <article class="pillar">
+      <h3 data-i18n="focus.p3.t">Explicar</h3>
+      <p data-i18n="focus.p3.d">Informes técnicos claros en español e inglés (B2), escritos para que un analista los reproduzca y un abogado los entienda.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ PROYECTOS ============ -->
+<section class="band" id="proyectos">
+  <h2 data-i18n="projects.title">Proyectos</h2>
+  <p class="intro" data-i18n="projects.intro">Trabajo práctico documentado. Cada proyecto indica su estado real.</p>
+  <div class="filters" role="group" aria-label="Filtrar proyectos" id="filters"></div>
+  <div class="cards" id="cards"></div>
+</section>
+
+<!-- ============ FORMACIÓN ============ -->
+<section class="band alt" id="formacion">
+  <h2 data-i18n="training.title">Formación práctica y certificaciones</h2>
+  <div class="two">
+    <div>
+      <h3 class="sub" data-i18n="training.paths">Rutas en curso</h3>
+      <ul class="paths" id="paths"></ul>
+    </div>
+    <div>
+      <h3 class="sub" data-i18n="training.certs">Certificaciones</h3>
+      <ul class="certs" id="certs"></ul>
+      <h3 class="sub" data-i18n="training.edu">Educación</h3>
+      <div class="edu">
+        <p class="edu-t" data-i18n="edu.t">Tecnología en Criminalística</p>
+        <p class="edu-m">Universidad Sergio Arboleda · 2024 – 2026</p>
+        <p data-i18n="edu.d">Énfasis en forense digital, delitos informáticos y cadena de custodia. Proyecto de grado: preservación y validación probatoria de la evidencia digital en fraudes por suplantación de identidad en Colombia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCIA Y HABILIDADES ============ -->
+<section class="band" id="experiencia">
+  <h2 data-i18n="exp.title">Experiencia</h2>
+  <article class="job">
+    <div class="job-head">
+      <h3 data-i18n="exp.role">Analista Forense Digital · Cyberabogado</h3>
+      <span class="when">2024 · <span data-i18n="exp.len">1 mes</span></span>
+    </div>
+    <ul>
+      <li data-i18n="exp.l1">Análisis forense de dispositivos y adquisición de imágenes de disco en casos reales.</li>
+      <li data-i18n="exp.l2">Extracción y preservación de evidencia digital siguiendo protocolos de cadena de custodia.</li>
+      <li data-i18n="exp.l3">Reportes y bitácoras técnicas orientadas a soporte legal.</li>
+    </ul>
+  </article>
+
+  <h2 class="mt" data-i18n="skills.title">Herramientas</h2>
+  <div class="skills" id="skills"></div>
+</section>
+
+<!-- ============ CONTACTO ============ -->
+<section class="band contact" id="contacto">
+  <h2 data-i18n="contact.title">Hablemos</h2>
+  <p class="intro" data-i18n="contact.intro">Busco prácticas o un primer rol como Analista SOC o DFIR junior. Respondo en español o inglés.</p>
+  <div class="links" id="links"></div>
+</section>
+</main>
+
+<footer class="foot">
+  <p><span data-i18n="foot.made">Sitio estático, sin rastreadores ni cookies.</span> © <span id="year">2026</span> Cristian Vaca</p>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

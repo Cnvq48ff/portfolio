@@ -1,0 +1,193 @@
+/* VOICE: sobrio, preciso, como un informe pericial bien hecho.
+   IDEA: el sitio se comporta como un expediente de evidencia: bolsa sellada, etiqueta de custodia, hash verificado.
+   PICTURE: bolsa de evidencia con un disco y su etiqueta de cadena de custodia (SVG propio).
+   COLOUR y TYPE: negro tinta y blanco papel, un solo rojo de sello (#b3121f). IBM Plex Sans Condensed / Plex Sans / Plex Mono solo para hashes.
+   LAYOUT: hero a dos columnas con la evidencia como protagonista; bandas a todo el ancho; tarjetas de proyecto con estado. */
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f7f6f3, #0b0b0c);
+  --bg-alt: light-dark(#ecebe7, #121214);
+  --ink: light-dark(#141414, #ececec);
+  --muted: light-dark(#4f4f52, #a3a3a8);
+  --line: light-dark(#d3d1cb, #2a2a2e);
+  --card: light-dark(#ffffff, #151517);
+  --accent: light-dark(#a3101c, #e0323f);
+  --accent-ink: #ffffff;
+  --seal: #b3121f;
+  --seal-ink: #fff4f4;
+  --bag-hi: light-dark(#ffffff, #1d1d21);
+  --bag-lo: light-dark(#e6e4de, #111114);
+  --tag: light-dark(#fbfaf7, #18181b);
+  --shadow: light-dark(rgba(0,0,0,.12), rgba(0,0,0,.6));
+  --ok: light-dark(#1d6b3b, #5cc584);
+  --wip: light-dark(#8a5a00, #e0a63e);
+  --plan: light-dark(#55565c, #9a9aa2);
+  --font: 'IBM Plex Sans', system-ui, sans-serif;
+  --head: 'IBM Plex Sans Condensed', 'IBM Plex Sans', sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--font); overflow-x: clip; }
+a { color: var(--accent); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+code, .mono { font-family: var(--mono); overflow-wrap: anywhere; }
+
+.skip { position: absolute; left: -999px; top: 8px; background: var(--accent); color: var(--accent-ink); padding: 8px 12px; z-index: 10; }
+.skip:focus { left: 8px; }
+
+/* ---------- Barra superior ---------- */
+.top {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; align-items: center; gap: 16px;
+  padding: 10px max(5vw, 16px);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.brand { font: 700 20px var(--head); color: var(--ink); text-decoration: none; letter-spacing: .02em; }
+.brand span { color: var(--accent); }
+.nav { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; }
+.nav a { flex: none; color: var(--muted); text-decoration: none; padding: 10px 10px; border-radius: 6px; font-size: 15px; }
+.nav a:hover { color: var(--ink); background: var(--bg-alt); }
+.lang {
+  min-height: 44px; min-width: 52px; border: 1px solid var(--line); background: var(--card); color: var(--ink);
+  border-radius: 8px; font: 600 14px var(--font); cursor: pointer;
+}
+.lang:hover { border-color: var(--accent); }
+
+/* ---------- Bandas ---------- */
+.band { padding: clamp(40px, 6vw, 88px) max(5vw, 16px); }
+.band > * { max-width: 1240px; margin-inline: auto; }
+.alt { background: var(--bg-alt); }
+h1, h2, h3 { font-family: var(--head); line-height: 1.05; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(30px, 4vw, 44px); margin-bottom: 14px; }
+h3 { font-size: 22px; }
+.intro { color: var(--muted); max-width: 66ch; margin: 0 auto 32px 0; font-size: 17px; }
+.band > .intro { max-width: 1240px; padding-right: max(0px, calc(100% - 66ch)); }
+.mt { margin-top: 56px; }
+
+/* ---------- Hero ---------- */
+.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(24px, 5vw, 64px); align-items: center; max-width: none; }
+.hero > * { margin: 0; }
+.hero-text, .evidence { max-width: 620px; }
+.hero-text { justify-self: end; }
+.evidence { justify-self: start; }
+.kicker { color: var(--muted); margin: 0 0 14px; font-size: 15px; }
+.hero h1 { font-size: clamp(36px, 5.2vw, 60px); }
+.role { font: 600 clamp(19px, 2vw, 23px)/1.3 var(--head); color: var(--accent); margin: 12px 0 18px; }
+.lead { font-size: 17px; max-width: 58ch; margin: 0 0 28px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn {
+  display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px;
+  border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background: var(--card);
+  text-decoration: none; font-weight: 600;
+}
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--seal); border-color: var(--seal); color: #fff; }
+.btn.primary:hover { filter: brightness(1.1); }
+
+.evidence { width: 100%; }
+.evidence svg { width: 100%; height: auto; display: block; }
+.svg-label { font: 600 12px var(--font); letter-spacing: .04em; }
+.svg-title { font: 700 17px var(--head); }
+.svg-row text { font: 13px var(--font); }
+.svg-row .mono { font: 500 13px var(--mono); }
+.hash { margin-top: 8px; color: var(--muted); font-size: 14px; text-align: center; }
+.hash code { color: var(--ink); }
+@media (prefers-reduced-motion: no-preference) {
+  .evidence svg { animation: seal .9s ease-out both; }
+  @keyframes seal { from { opacity: 0; transform: translateY(14px) rotate(1.5deg); } to { opacity: 1; transform: none; } }
+}
+
+/* ---------- Enfoque ---------- */
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.pillar { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+.pillar h3 { color: var(--accent); margin-bottom: 8px; }
+.pillar p { margin: 0; color: var(--muted); }
+
+/* ---------- Proyectos ---------- */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+.filters button {
+  min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--card); color: var(--ink); font: 500 15px var(--font); cursor: pointer;
+}
+.filters button[aria-pressed=true] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 18px; }
+.card { display: flex; flex-direction: column; gap: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+.card h3 { font-size: 21px; }
+.card p { margin: 0; color: var(--muted); }
+.meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
+.chip { font-size: 13px; padding: 3px 10px; border-radius: 999px; background: var(--bg-alt); color: var(--muted); white-space: nowrap; }
+.status { align-self: flex-start; font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+.status.ok, .status.done { color: var(--ok); } .status.wip { color: var(--wip); } .status.plan { color: var(--plan); }
+.card a { font-weight: 600; }
+
+/* ---------- Formación ---------- */
+.two { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(24px, 4vw, 56px); }
+.sub { font-size: 20px; margin: 0 0 14px; color: var(--muted); }
+.paths, .certs { list-style: none; padding: 0; margin: 0 0 32px; display: grid; gap: 12px; }
+.path { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+.path-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.path-name { font-weight: 600; }
+.path-org { color: var(--muted); font-size: 14px; white-space: nowrap; }
+.path p { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
+.meter { height: 6px; background: var(--bg-alt); border-radius: 99px; margin-top: 10px; overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+.cert { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+.cert span:last-child { color: var(--muted); white-space: nowrap; font-size: 15px; }
+.edu { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+.edu p { margin: 0 0 6px; }
+.edu-t { font: 700 19px var(--head); }
+.edu-m { color: var(--muted); font-size: 15px; }
+
+/* ---------- Experiencia y habilidades ---------- */
+.job { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+.job-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
+.when { color: var(--muted); white-space: nowrap; }
+.job ul { margin: 12px 0 0; padding-left: 20px; color: var(--muted); }
+.skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 18px; }
+.skillset h3 { font-size: 18px; margin-bottom: 10px; }
+.skillset ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* ---------- Contacto ---------- */
+.contact { background: var(--ink); color: var(--bg); }
+.contact .intro { color: color-mix(in srgb, var(--bg) 75%, var(--ink)); }
+.links { display: flex; flex-wrap: wrap; gap: 12px; }
+.links a, .links span {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--bg) 35%, var(--ink)); color: var(--bg); text-decoration: none; font-weight: 600;
+}
+.links a:hover { border-color: var(--seal); background: var(--seal); color: #fff; }
+.links .pending { font-weight: 400; opacity: .75; }
+.foot { padding: 24px max(5vw, 16px); color: var(--muted); font-size: 14px; text-align: center; border-top: 1px solid var(--line); }
+.foot p { margin: 0; }
+
+/* ---------- Pantallas angostas ---------- */
+@media (max-width: 900px) {
+  .hero, .two { grid-template-columns: minmax(0, 1fr); }
+  .hero-text, .evidence { justify-self: stretch; max-width: none; }
+  .evidence { max-width: 460px; justify-self: center; }
+  .grid3 { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .nav { display: none; }
+  .lang { margin-left: auto; }
+}
+
+/* ---------- Colores del SVG (clases: el CSP no permite style en línea) ---------- */
+.sv0 { fill:var(--accent); }
+.sv1 { fill:var(--ink); }
+.sv2 { fill:var(--muted); }
+.sv3 { fill:var(--seal); }
+.sv4 { fill:var(--seal-ink); }
+.sv5 { fill:var(--shadow); }
+.sv6 { fill:var(--tag); stroke:var(--line); }
+.sv7 { stop-color:var(--bag-hi); }
+.sv8 { stop-color:var(--bag-lo); }
+.sv9 { stroke:var(--accent); }
+.sv10 { stroke:var(--line); }
