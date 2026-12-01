@@ -3,9 +3,11 @@
      Deja vacío lo que no quieras mostrar. Nunca pongas teléfono, dirección
      ni documento de identidad: este sitio es público. */
   const CONTACT = {
-    email: "",                                  // correo dedicado, p. ej. "cristian.vaca@proton.me"
-    linkedin: "",                               // "https://www.linkedin.com/in/usuario"
+    email: "cnvq3036@proton.me",
+    linkedin: "https://www.linkedin.com/in/cristian-vaca-quiroga-44b29a3a4/",
     github: "https://github.com/Cnvq48ff",
+    telegram: "",                               // "https://t.me/usuario" (sin mostrar el número)
+    signal: "",                                 // enlace de nombre de usuario de Signal (sin mostrar el número)
     tryhackme: "",                              // perfil público de TryHackMe
     letsdefend: "",                             // perfil público de LetsDefend
     cv: "",                                     // PDF dentro del sitio, p. ej. "cv-cristian-vaca.pdf"
@@ -226,7 +228,7 @@
 
     const L = [];
     if (CONTACT.email) L.push(`<li class="mail"><a href="mailto:${esc(CONTACT.email)}">${esc(CONTACT.email)}</a></li>`);
-    for (const [k, label] of [["linkedin", "LinkedIn"], ["github", "GitHub"], ["tryhackme", "TryHackMe"], ["letsdefend", "LetsDefend"]]) {
+    for (const [k, label] of [["linkedin", "LinkedIn"], ["github", "GitHub"], ["telegram", "Telegram"], ["signal", "Signal"], ["tryhackme", "TryHackMe"], ["letsdefend", "LetsDefend"]]) {
       const u = safeUrl(CONTACT[k]); if (u) L.push(`<li><a href="${esc(u)}" rel="noopener me">${label}</a></li>`);
     }
     const cv = safeUrl(CONTACT.cv); if (cv) L.push(`<li><a href="${esc(cv)}">${esc(t.cv)}</a></li>`);
