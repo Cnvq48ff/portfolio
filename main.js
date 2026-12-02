@@ -148,7 +148,7 @@
       done: "Finalizado", live: "En uso", wip: "En curso", plan: "Planeado",
       lab: "Laboratorio", own: "Propio", academic: "Académico", work: "Laboral",
       q: "Pregunta", how: "Método", found: "Hallazgo", why: "Por qué importa",
-      see: "Ver más", verify: "Verificar", cdone: "Obtenida", cwip: "En preparación", cplan: "Planeada",
+      see: "Ver más", step: "Paso", of: "de", verify: "Verificar", cdone: "Obtenida", cwip: "En preparación", cplan: "Planeada",
       email: "Correo", copy: "Copiar", copied: "Copiado", cv: "Hoja de vida en PDF", pending: "Pronto agregaré correo y LinkedIn. Mientras tanto, encuéntrame en GitHub.",
     },
     en: {
@@ -156,7 +156,7 @@
       done: "Completed", live: "In use", wip: "In progress", plan: "Planned",
       lab: "Lab", own: "Personal", academic: "Academic", work: "Work",
       q: "Question", how: "Method", found: "Finding", why: "Why it matters",
-      see: "Read more", verify: "Verify", cdone: "Earned", cwip: "Preparing", cplan: "Planned",
+      see: "Read more", step: "Step", of: "of", verify: "Verify", cdone: "Earned", cwip: "Preparing", cplan: "Planned",
       email: "Email", copy: "Copy", copied: "Copied", cv: "Résumé (PDF)", pending: "Email and LinkedIn coming soon. Meanwhile, find me on GitHub.",
     },
   };
@@ -234,7 +234,7 @@
         <p>${esc(p[lang].d)}</p>
         ${p.pct != null ? `<div class="meter" role="progressbar" aria-label="${esc(p[lang].n)}" aria-valuenow="${Number(p.pct)}" aria-valuemin="0" aria-valuemax="100"><i data-w="${Number(p.pct)}"></i></div>` : ""}
       </li>`).join("");
-    document.querySelectorAll(".meter i[data-w]").forEach((i) => (i.style.width = i.dataset.w + "%"));
+    document.querySelectorAll(".meter i[data-w]").forEach((i) => { if (!document.documentElement.classList.contains("anim") || i.closest(".in")) i.style.width = i.dataset.w + "%"; });
     $("certs").innerHTML = CERTS.map((c) => {
       const v = safeUrl(c.verify);
       return `<tr><th scope="row">${esc(c[lang])}${v ? ` <a href="${esc(v)}" rel="noopener">${esc(t.verify)}</a>` : ""}</th>
@@ -359,6 +359,97 @@
     window.addEventListener("scroll", queue, { passive: true });
     window.addEventListener("resize", queue);
     frame();
+  })();
+
+
+  /* ===================== ANIMACIONES LIGADAS AL SCROLL ===================== */
+  (() => {
+    const quiet = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const wide = window.matchMedia("(min-width: 981px)");
+    const root = document.documentElement;
+    const top = document.querySelector(".top");
+    const setTopH = () => root.style.setProperty("--top-h", (top ? top.offsetHeight : 0) + "px");
+    setTopH();
+
+    /* --- Método: el paso activo sigue el desplazamiento --- */
+    const sec = $("metodo"), chain = sec && sec.querySelector(".chain"), now = $("chain-now");
+    const steps = chain ? [...chain.children] : [];
+    let lastStep = -1;
+    function method() {
+      if (!chain) return;
+      const vh = window.innerHeight;
+      let p;
+      if (sec.classList.contains("pinned")) {
+        const r = sec.getBoundingClientRect();
+        p = -r.top / Math.max(1, r.height - vh);
+      } else {
+        const r = chain.getBoundingClientRect();
+        p = (vh * 0.62 - r.top) / Math.max(1, r.height);
+      }
+      p = Math.min(1, Math.max(0, p));
+      const k = Math.min(steps.length - 1, Math.floor(p * steps.length));
+      chain.style.setProperty("--fill", ((k + Math.min(1, (p * steps.length) - k)) / steps.length).toFixed(3));
+      if (k !== lastStep) {
+        lastStep = k;
+        steps.forEach((li, i) => { li.classList.toggle("active", i === k); li.classList.toggle("done", i < k); });
+        if (now) {
+          const t = UI[lang], h = steps[k].querySelector("h3");
+          now.innerHTML = `<span>${esc(t.step)} ${k + 1} ${esc(t.of)} ${steps.length}</span> ${esc(h ? h.textContent : "")}`;
+          now.classList.remove("swap"); void now.offsetWidth; now.classList.add("swap");
+        }
+      }
+    }
+    function layout() {
+      setTopH();
+      if (sec) sec.classList.toggle("pinned", wide.matches && !quiet.matches);
+      lastStep = -1; method();
+    }
+
+    /* --- Barra de lectura y menú activo --- */
+    const bar = $("readbar");
+    const links = [...document.querySelectorAll(".nav a[href^='#']")];
+    const targets = links.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+    function chrome() {
+      const max = Math.max(1, root.scrollHeight - window.innerHeight);
+      if (bar) bar.style.transform = `scaleX(${(window.scrollY / max).toFixed(4)})`;
+      const mark = window.innerHeight * 0.35;
+      let cur = null;
+      targets.forEach((t) => { if (t.getBoundingClientRect().top <= mark) cur = t; });
+      links.forEach((a) => a.classList.toggle("here", cur && a.getAttribute("href") === "#" + cur.id));
+    }
+
+    let queued = false;
+    const tick = () => { queued = false; method(); chrome(); };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(tick); } };
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", () => { layout(); queue(); });
+    wide.addEventListener("change", layout); quiet.addEventListener("change", layout);
+    $("lang").addEventListener("click", () => { lastStep = -1; method(); });
+    layout(); chrome();
+
+    /* --- Aparición escalonada al entrar en pantalla --- */
+    if (quiet.matches || !("IntersectionObserver" in window)) return;
+    root.classList.add("anim");
+    const SEL = [".head h2", ".head p", ".chain li", ".chain-now", ".feature", ".filters", ".entry", ".paths li", ".certs tbody tr",
+      ".timeline", ".timeline li", ".tools > div", ".sub", ".langs", ".contact h2", ".contact > p", ".card"].join(",");
+    const io = new IntersectionObserver((ents) => ents.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add("in");
+      e.target.querySelectorAll(".meter i[data-w]").forEach((i) => (i.style.width = i.dataset.w + "%"));
+      io.unobserve(e.target);
+    }), { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+    function arm(scope) {
+      scope.querySelectorAll(SEL).forEach((el) => {
+        if (el.classList.contains("rv")) return;
+        el.classList.add("rv");
+        const sibs = [...el.parentElement.children].filter((c) => c.matches(SEL));
+        el.style.setProperty("--d", Math.min(sibs.indexOf(el), 8) * 70 + "ms");
+        io.observe(el);
+      });
+    }
+    arm(document);
+    new MutationObserver((muts) => muts.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType === 1) arm(n.parentElement || document); })))
+      .observe($("main"), { childList: true, subtree: true });
   })();
 
   $("year").textContent = new Date().getFullYear();

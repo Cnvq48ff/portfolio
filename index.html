@@ -22,11 +22,11 @@
 <meta name="twitter:image" content="https://vacadfir.dpdns.org/og-image.jpg">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0E0E10">
-<script src="theme.js?v=20261201204625"></script>
+<script src="theme.js?v=20261201235556"></script>
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" id="favicon" href="favicon.svg?v=20261201204625" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=20261201204625">
+<link rel="icon" id="favicon" href="favicon.svg?v=20261201235556" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css?v=20261201235556">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">Saltar al contenido</a>
@@ -44,6 +44,7 @@
     <button class="theme" id="theme" type="button"><span data-i18n="theme.blue">Azul</span></button>
     <button class="lang" id="lang" type="button" aria-label="Cambiar idioma / Switch language">EN</button>
   </div>
+  <span class="readbar" id="readbar" aria-hidden="true"></span>
 </header>
 
 <main id="main">
@@ -66,6 +67,7 @@
 
 <!-- MÉTODO: secuencia real del trabajo forense -->
 <section class="band" id="metodo">
+ <div class="pin-in">
   <div class="head">
     <h2 data-i18n="method.title">Cómo trabajo un caso</h2>
     <p data-i18n="method.intro">El mismo orden que exige una cadena de custodia. Si un paso no queda documentado, el hallazgo no vale.</p>
@@ -88,6 +90,8 @@
       <p data-i18n="m4.d">Informe en español o inglés: qué pasó, con qué evidencia, qué falta por confirmar y qué hacer ahora.</p>
     </li>
   </ol>
+  <p class="chain-now" id="chain-now" aria-hidden="true"></p>
+ </div>
 </section>
 
 <!-- CASOS -->
@@ -155,6 +159,6 @@
   <p><span data-i18n="foot.made">Sitio estático propio: sin rastreadores, sin cookies, con política de seguridad de contenido estricta.</span> <span>© <span id="year">2026</span> Cristian Vaca</span></p>
 </footer>
 
-<script src="main.js?v=20261201204625"></script>
+<script src="main.js?v=20261201235556"></script>
 </body>
 </html>

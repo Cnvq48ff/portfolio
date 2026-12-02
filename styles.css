@@ -175,7 +175,6 @@ p { margin: 0; }
   background: var(--paper); border: 2px solid var(--accent); color: var(--accent); border-radius: 50%;
   font: 800 1.25rem/1 var(--display);
 }
-.chain li:first-child::before { background: var(--accent); color: var(--on-accent); }
 .chain h3 { font-size: 1.35rem; font-weight: 700; margin-bottom: .45rem; }
 .chain p { color: var(--muted); font-size: 1rem; }
 
@@ -379,4 +378,109 @@ p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   .trail, .mz { transition: none; }
   .trail-print { background-image: none; }
+}
+
+/* =================== ANIMACIONES =================== */
+
+/* barra de lectura bajo el menú */
+.readbar {
+  position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent);
+  transform: scaleX(0); transform-origin: 0 50%; pointer-events: none;
+}
+/* menú: sección actual */
+.nav a { position: relative; transition: color .25s; }
+.nav a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -.1rem; height: 2px; background: var(--accent);
+  transform: scaleX(0); transform-origin: 0 50%; transition: transform .35s cubic-bezier(.2, .8, .2, 1);
+}
+.nav a.here { color: var(--ink); }
+.nav a.here::after { transform: scaleX(1); }
+
+/* método: paso activo según el desplazamiento */
+.chain { --fill: 0; }
+.chain::after {
+  content: ""; position: absolute; left: 0; top: 1.6rem; height: 2px; width: calc(var(--fill) * 100%);
+  background: var(--accent); transition: width .25s linear;
+}
+.chain li::before { transition: background .35s, color .35s, transform .45s cubic-bezier(.2, .8, .2, 1), box-shadow .35s; z-index: 1; }
+.chain li h3, .chain li p { transition: color .35s, opacity .35s, transform .45s cubic-bezier(.2, .8, .2, 1); }
+.chain li:not(.active) p { opacity: .55; }
+.chain li.done::before { content: "✓"; background: var(--accent-soft); color: var(--accent); }
+.chain li.active::before {
+  background: var(--accent); color: var(--on-accent); transform: scale(1.12);
+  box-shadow: 0 0 0 6px var(--accent-soft), 0 0 28px -4px var(--accent);
+}
+.chain li.active::after {   /* pulso del paso activo */
+  content: ""; position: absolute; top: 0; left: 0; width: 3.2rem; height: 3.2rem; border-radius: 50%;
+  border: 2px solid var(--accent); animation: pulse 1.8s ease-out infinite; pointer-events: none;
+}
+.chain li.active h3 { color: var(--accent); transform: translateY(-2px); }
+.chain li.active p { color: var(--ink); }
+@keyframes pulse { from { transform: scale(1); opacity: .7; } to { transform: scale(1.9); opacity: 0; } }
+
+.chain-now {
+  margin-top: clamp(2rem, 4vw, 3rem); font: 650 .95rem/1.2 var(--display); letter-spacing: .06em; text-transform: uppercase;
+  color: var(--muted); display: flex; gap: .75rem; align-items: center;
+}
+.chain-now span { color: var(--accent); }
+.chain-now.swap { animation: swap .45s cubic-bezier(.2, .8, .2, 1); }
+@keyframes swap { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* escritorio: la sección se fija y el scroll recorre los 4 pasos */
+#metodo.pinned { height: 300vh; padding-top: 0; padding-bottom: 0; }
+#metodo.pinned .pin-in {
+  position: sticky; top: var(--top-h, 60px); min-height: calc(100vh - var(--top-h, 60px));
+  display: flex; flex-direction: column; justify-content: center; padding: clamp(2.5rem, 6vh, 4.5rem) 0;
+}
+
+/* móvil: la línea vertical se rellena */
+@media (max-width: 700px) {
+  .chain::after { left: -2px; top: 0; width: 2px; height: calc(var(--fill) * 100%); transition: height .25s linear; }
+  .chain li.active::after { left: -1.7rem; }
+}
+@media (min-width: 701px) and (max-width: 980px) { .chain::after { display: none; } }
+
+/* aparición al entrar en pantalla */
+.anim .rv { opacity: 0; transform: translateY(26px); transition: opacity .7s ease var(--d, 0ms), transform .8s cubic-bezier(.2, .8, .2, 1) var(--d, 0ms); }
+.anim .rv.in { opacity: 1; transform: none; }
+.anim .feature.rv { transform: translateY(34px) scale(.985); }
+.anim .feature.rv.in { transform: none; }
+.anim .card.rv { transform: translateY(26px) scale(.97); }
+.anim .card.rv.in { transform: none; transition: opacity .7s ease var(--d, 0ms), transform .8s cubic-bezier(.2, .8, .2, 1) var(--d, 0ms), border-color .2s, box-shadow .2s; }
+.anim .card.rv.in:hover { transform: translateY(-2px); }
+
+/* títulos: subrayado que se dibuja */
+.head h2, .contact h2 { position: relative; padding-bottom: .55rem; }
+.head h2::after, .contact h2::after {
+  content: ""; position: absolute; left: 0; bottom: 0; width: 3.2rem; height: 3px; border-radius: 2px; background: var(--accent);
+  transform: scaleX(1); transform-origin: 0 50%;
+}
+.anim .head h2.rv::after, .anim .contact h2.rv::after { transform: scaleX(0); transition: transform .9s cubic-bezier(.2, .8, .2, 1) calc(var(--d, 0ms) + .25s); }
+.anim .head h2.rv.in::after, .anim .contact h2.rv.in::after { transform: scaleX(1); }
+
+/* barras de progreso */
+.meter i { transition: width 1.4s cubic-bezier(.2, .8, .2, 1) .2s; }
+
+/* línea de tiempo: el trazo baja y los puntos aparecen */
+.timeline { position: relative; }
+.anim .timeline.rv { opacity: 1; transform: none; border-left-color: transparent; }
+.anim .timeline.rv::before {
+  content: ""; position: absolute; left: -2px; top: 0; bottom: 0; width: 2px; background: var(--line);
+  transform: scaleY(0); transform-origin: 50% 0; transition: transform 1.2s cubic-bezier(.2, .8, .2, 1);
+}
+.anim .timeline.rv.in::before { transform: scaleY(1); }
+.anim .timeline li.rv::before { transform: scale(0); transition: transform .5s cubic-bezier(.3, 1.6, .5, 1) calc(var(--d, 0ms) + .3s); }
+.anim .timeline li.rv.in::before { transform: scale(1); }
+
+/* registro de casos: realce al pasar */
+.entry { transition: background-color .25s, padding .25s; }
+.entry:hover { background: color-mix(in srgb, var(--accent) 5%, transparent); }
+.btn { transition: background-color .25s, color .25s, border-color .25s, transform .25s, filter .25s; }
+.btn:hover { transform: translateY(-2px); }
+.filters button { transition: background-color .25s, color .25s, border-color .25s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .chain li.active::after, .chain-now.swap { animation: none; }
+  .chain::after, .chain li::before, .chain li h3, .chain li p, .meter i, .btn, .entry { transition: none; }
+  .btn:hover { transform: none; }
 }
