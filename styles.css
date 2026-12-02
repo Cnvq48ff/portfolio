@@ -262,7 +262,7 @@ p { margin: 0; }
 .tools p, .langs { color: var(--muted); }
 
 /* contacto */
-.contact { background: var(--sheet); }
+.contact { background: color-mix(in srgb, var(--sheet) 82%, transparent); }
 .contact > p { max-width: 58ch; margin-bottom: 2rem; }
 .links { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; max-width: 56rem; }
 @media (max-width: 640px) { .links { grid-template-columns: 1fr; } }
@@ -336,3 +336,47 @@ p { margin: 0; }
 }
 
 .sr-copy { position: fixed; top: 0; left: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+/* ---------- rastro de huella al desplazarse ---------- */
+.trail {
+  --on: 0; --rot: -8deg; --sway: 0; --rise: 0; --zoom: 1; --scan: 0%;
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  opacity: var(--on); transition: opacity .4s linear;
+}
+.trail-fig {
+  position: absolute; top: 50%; right: 4vw;
+  height: min(118vh, 1100px); aspect-ratio: 600 / 760;
+  transform: translate(calc(var(--sway) * 1vw), calc(-50% + var(--rise) * 1vh)) rotate(var(--rot)) scale(var(--zoom));
+  will-change: transform;
+}
+.trail-print {
+  position: absolute; inset: 0;
+  background-color: color-mix(in srgb, var(--accent) 16%, transparent);
+  background-image: linear-gradient(180deg, transparent 0 41%, color-mix(in srgb, var(--accent) 60%, transparent) 50%, transparent 59% 100%);
+  background-size: 100% 300%; background-repeat: no-repeat;
+  background-position: 0 var(--scan);
+  -webkit-mask: url("huella.svg") center / contain no-repeat;
+  mask: url("huella.svg") center / contain no-repeat;
+  opacity: .55;
+}
+.mz {
+  position: absolute; width: 1.1rem; height: 1.1rem; margin: -.55rem 0 0 -.55rem;
+  border: 1.5px solid var(--accent); border-radius: 50%;
+  opacity: 0; transform: scale(2.4); transition: opacity .45s ease, transform .45s cubic-bezier(.2, .8, .2, 1);
+}
+.mz::after {
+  content: attr(data-n); position: absolute; left: 1.35rem; top: -.85rem;
+  font: 600 .62rem/1 var(--display); letter-spacing: .08em; color: var(--accent);
+  padding-bottom: .25rem; border-bottom: 1px solid color-mix(in srgb, var(--accent) 60%, transparent);
+}
+.mz.on { opacity: .55; transform: scale(1); }
+@media (max-width: 760px) {
+  .trail-fig { right: 50%; height: min(95vh, 760px); transform: translate(calc(50% + var(--sway) * 1vw), calc(-50% + var(--rise) * 1vh)) rotate(var(--rot)) scale(var(--zoom)); }
+  .trail-print { opacity: .35; }
+  .mz.on { opacity: .45; }
+  .mz::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trail, .mz { transition: none; }
+  .trail-print { background-image: none; }
+}

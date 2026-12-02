@@ -318,6 +318,49 @@
     const b = e.target.closest("button[data-f]"); if (!b) return;
     filter = b.dataset.f; renderCases();
   });
+
+  /* Rastro de huella al desplazarse: posición, giro, barrido del escáner y minucias.
+     Las minucias son terminaciones de cresta reales de huella.svg (coordenadas 600 × 760). */
+  (() => {
+    const trail = $("trail"), fig = $("trail-fig"), hero = $("inicio");
+    if (!trail || !fig) return;
+    const MINUCIAS = [[331.7, 423.4], [249.5, 397.0], [334.5, 305.6], [221.6, 496.5], [402.3, 536.4], [177.8, 313.4], [458.2, 490.8], [351.4, 644.1]];
+    const marks = MINUCIAS.map(([x, y], i) => {
+      const m = document.createElement("span");
+      m.className = "mz";
+      m.style.left = (x / 600 * 100) + "%";
+      m.style.top = (y / 760 * 100) + "%";
+      m.dataset.n = String(i + 1).padStart(2, "0");
+      fig.appendChild(m);
+      return m;
+    });
+    const quiet = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const clamp = (v) => Math.min(1, Math.max(0, v));
+    let queued = false;
+    function frame() {
+      queued = false;
+      const y = window.scrollY, vh = window.innerHeight;
+      const max = Math.max(1, document.documentElement.scrollHeight - vh);
+      const p = clamp(y / max);
+      const heroH = hero ? hero.offsetHeight : vh;
+      const on = clamp((y - heroH * 0.35) / (heroH * 0.5));
+      const st = trail.style;
+      st.setProperty("--on", on.toFixed(3));
+      if (!quiet.matches) {
+        st.setProperty("--rot", (-8 + p * 34).toFixed(2) + "deg");
+        st.setProperty("--sway", (Math.sin(p * Math.PI * 3) * 6).toFixed(2));
+        st.setProperty("--rise", (-p * 9).toFixed(2));
+        st.setProperty("--zoom", (1 + p * 0.1).toFixed(3));
+        st.setProperty("--scan", (((y / vh) * 0.8) % 1 * 100).toFixed(1) + "%");
+      }
+      marks.forEach((m, i) => m.classList.toggle("on", on > 0.5 && p >= (i + 1) / (marks.length + 1)));
+    }
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    frame();
+  })();
+
   $("year").textContent = new Date().getFullYear();
   applyLang();
 }
