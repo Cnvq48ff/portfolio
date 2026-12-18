@@ -108,15 +108,16 @@
   ];
 
   const TIMELINE = [
-    { when: "2024 – 2026", es: { t: "Tecnología en Criminalística", w: "Universidad Sergio Arboleda", d: "Énfasis en forense digital, delitos informáticos y cadena de custodia." }, en: { t: "Criminalistics Technology", w: "Universidad Sergio Arboleda", d: "Focus on digital forensics, cybercrime and chain of custody." } },
+    { when: "2024 – 2026", es: { t: "Tecnología en Criminalística (énfasis en informática forense)", w: "Universidad Sergio Arboleda", d: "Énfasis en forense digital, delitos informáticos, fraude digital y cadena de custodia." }, en: { t: "Criminalistics Technology (digital forensics focus)", w: "Universidad Sergio Arboleda", d: "Focus on digital forensics, cybercrime, digital fraud and chain of custody." } },
     { when: "2024", es: { t: "Analista de datos", w: "Cyberabogado, 1 mes", d: "Análisis y organización de la información de casos para soporte legal, y elaboración de reportes y bitácoras técnicas." }, en: { t: "Data analyst", w: "Cyberabogado, 1 month", d: "Analysis and organization of case information for legal support, plus technical reports and logs." } },
-    { when: "2021 – 2025", es: { t: "Formación complementaria", w: "SENA y Progenios", d: "Controles de seguridad, redes, auditoría informática, protección de datos e ISO 27001." }, en: { t: "Additional training", w: "SENA and Progenios", d: "Security controls, networking, IT auditing, data protection and ISO 27001." } },
+    { when: "2021 – 2025", es: { t: "Formación en TI", w: "SENA y Progenios", d: "Controles de seguridad, redes, auditoría informática, protección de datos e ISO 27001." }, en: { t: "IT training", w: "SENA and Progenios", d: "Security controls, networking, IT auditing, data protection and ISO 27001." } },
   ];
 
   const TOOLS = [
     { es: "Forense", en: "Forensics", items: ["Autopsy", "Volatility", "FTK Imager", "Wireshark"] },
-    { es: "SOC y SIEM", en: "SOC & SIEM", items: ["Splunk", "Elastic", "Wazuh", "Sysmon"] },
-    { es: "Marcos", en: "Frameworks", items: ["MITRE ATT&CK", "Cyber Kill Chain", "NIST", "ISO 27001"] },
+    { es: "SOC y SIEM", en: "SOC & SIEM", items: ["Splunk", "Elastic", "Wazuh", "Sysmon", "VirusTotal"] },
+    { es: "Redes y GRC (en formación)", en: "Network & GRC (learning)", items: ["Firewalls", "IDS/IPS", "VPN", "ISO 27001", "Ley 1581 (habeas data)"] },
+    { es: "Marcos", en: "Frameworks", items: ["MITRE ATT&CK", "Cyber Kill Chain", "NIST"] },
     { es: "Sistemas", en: "Systems", items: ["Linux", "Windows", "Bash", "PowerShell", "Python"] },
   ];
 
@@ -125,9 +126,9 @@
     "skip": "Skip to content", "theme.blue": "Blue", "theme.red": "Red",
     "nav.method": "Method", "nav.cases": "Cases", "nav.training": "Training", "nav.path": "Background", "nav.contact": "Contact",
     "hero.where": "Bogotá, Colombia. Open to internships and a first role.",
-    "hero.role": "SOC analyst and digital forensics in training",
+    "hero.role": "SOC analyst, digital forensics and fraud investigation, in training",
     "hero.lead": "I come from criminalistics, so I treat an incident like a scene. I preserve the evidence, document every step and write conclusions another analyst can reproduce and a lawyer can defend.",
-    "hero.target": "Looking for:", "hero.roles": "SOC Analyst Tier 1/2, junior DFIR analyst, or an incident response internship.",
+    "hero.target": "Looking for:", "hero.roles": "SOC Analyst Tier 1/2, junior DFIR analyst, digital fraud analyst, or an incident response internship.",
     "hero.cta1": "See cases", "hero.cta2": "Write to me",
     "method.title": "How I work a case", "method.intro": "The same order a chain of custody demands. If a step isn't documented, the finding doesn't count.",
     "m1.t": "Detect", "m1.d": "SIEM alert triage, endpoint, network and web log review, and mapping to MITRE ATT&CK.",
