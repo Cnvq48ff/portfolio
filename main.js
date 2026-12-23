@@ -38,6 +38,15 @@
     link: "",
   };
 
+  /* Proyecto principal: bloque con imagen, antes del trabajo de grado */
+  const SHOW = {
+    status: "live", kind: "own", year: "2026",
+    es: { t: "Pilas con eso", sum: "Página gratuita que revisa mensajes sospechosos en Colombia.", d: "Pegas un mensaje o un enlace y muestra qué parece fraude o extorsión, incluso una letra cirílica escondida en la dirección de un banco. Las reglas corren en el navegador. La opinión de la IA es opcional, recibe el texto enmascarado y no puede bajar un riesgo.", d2: "Incluye Anzuelo, una herramienta de consola que saca IOCs de correos y SMS y los relaciona con MITRE ATT&CK.", alt: "Mensaje falso de un banco bajo una luz violeta. Brillan la amenaza de bloqueo, la petición de datos y el enlace, con una letra «o» marcada aparte." },
+    en: { t: "Pilas con eso", sum: "A free site that checks suspicious messages in Colombia.", d: "Paste a message or link and it shows what looks like fraud or extortion, even a Cyrillic letter hidden in a bank's address. The rules run in the browser. The AI opinion is optional, gets masked text and can never lower a risk.", d2: "It includes Anzuelo, a command-line tool that extracts IOCs from emails and texts and maps them to MITRE ATT&CK.", alt: "A fake bank text under violet light. The threat, the request for data and the link glow, with one letter o marked on its own." },
+    tools: ["JavaScript", "Python", "MITRE ATT&CK", "OWASP LLM Top 10", "Cloudflare Workers"],
+    img: "pilas-con-eso.webp", link: "https://pilasconeso.pages.dev", repo: "https://github.com/Cnvq48ff/anzuelo",
+  };
+
   const CASES = [
     {
       tag: "soc", status: "wip", kind: "lab",
@@ -56,6 +65,18 @@
       es: { t: "Importador de cursos a Obsidian", d: "Userscript que convierte rooms de TryHackMe y lecciones de LetsDefend y HTB Academy en notas Markdown con metadatos e imágenes locales, y solo adjunta la captura de las respuestas cuando todas están correctas." },
       en: { t: "Course-to-Obsidian importer", d: "Userscript that turns TryHackMe rooms and LetsDefend / HTB Academy lessons into Markdown notes with metadata and local images, attaching the answers screenshot only once every answer is correct." },
       tools: ["JavaScript", "REST API", "Markdown"], link: "",
+    },
+    {
+      tag: "tools", status: "live", kind: "own",
+      es: { t: "Guías de Hack It", d: "Guías gratis y paso a paso de mi canal de ciberseguridad en español: reconocer enlaces falsos, crear contraseñas fuertes, proteger un servidor SSH y usar CyberChef, entre otras." },
+      en: { t: "Hack It guides", d: "Free step-by-step guides from my Spanish-language cybersecurity channel: spotting fake links, creating strong passwords, hardening an SSH server and using CyberChef, among others." },
+      tools: [{ es: "Divulgación", en: "Security awareness" }, { es: "Defensa", en: "Defense" }, "GitHub Pages"], link: "https://hackitsec.github.io",
+    },
+    {
+      tag: "tools", status: "live", kind: "own",
+      es: { t: "Simulacros de inglés tipo iTEP", d: "Quince exámenes de práctica no oficiales con calificación automática. Gramática, lectura y escucha se califican en el navegador; escritura y habla, con un modelo de IA en la nube." },
+      en: { t: "iTEP-style English practice tests", d: "Fifteen unofficial practice exams with automatic grading. Grammar, reading and listening are graded in the browser; writing and speaking by a cloud AI model." },
+      tools: ["JavaScript", "TypeScript", "Cloudflare Workers", "Whisper"], link: "https://cnvq48ff.github.io/itep-simulacros/",
     },
     {
       tag: "infra", status: "live", kind: "own",
@@ -149,7 +170,7 @@
       done: "Finalizado", live: "En uso", wip: "En curso", plan: "Planeado",
       lab: "Laboratorio", own: "Propio", academic: "Académico", work: "Laboral",
       q: "Pregunta", how: "Método", found: "Hallazgo", why: "Por qué importa",
-      see: "Ver más", step: "Paso", of: "de", verify: "Verificar", cdone: "Obtenida", cwip: "En preparación", cplan: "Planeada",
+      open: "Usar la página", code: "Ver el código", see: "Ver más", step: "Paso", of: "de", verify: "Verificar", cdone: "Obtenida", cwip: "En preparación", cplan: "Planeada",
       email: "Correo", copy: "Copiar", copied: "Copiado", cv: "Hoja de vida en PDF", pending: "Pronto agregaré correo y LinkedIn. Mientras tanto, encuéntrame en GitHub.",
     },
     en: {
@@ -157,7 +178,7 @@
       done: "Completed", live: "In use", wip: "In progress", plan: "Planned",
       lab: "Lab", own: "Personal", academic: "Academic", work: "Work",
       q: "Question", how: "Method", found: "Finding", why: "Why it matters",
-      see: "Read more", step: "Step", of: "of", verify: "Verify", cdone: "Earned", cwip: "Preparing", cplan: "Planned",
+      open: "Open the site", code: "View the code", see: "Read more", step: "Step", of: "of", verify: "Verify", cdone: "Earned", cwip: "Preparing", cplan: "Planned",
       email: "Email", copy: "Copy", copied: "Copied", cv: "Résumé (PDF)", pending: "Email and LinkedIn coming soon. Meanwhile, find me on GitHub.",
     },
   };
@@ -192,6 +213,19 @@
 
   const tl = (arr) => arr.map((x) => esc(typeof x === "string" ? x : x[lang])).join(", ");
   const badge = (t, st, kind) => `<span class="status s-${st}">${esc(t[st])}</span>${kind ? `<span class="kind">${esc(t[kind])}</span>` : ""}`;
+
+  function renderShow() {
+    const t = UI[lang], c = SHOW[lang];
+    $("show").innerHTML = `
+      <a class="sh-img" href="${esc(safeUrl(SHOW.link))}" rel="noopener"><img src="${esc(SHOW.img)}" width="1280" height="640" alt="${esc(c.alt)}"></a>
+      <div class="sh-head">
+        <p class="f-meta">${badge(t, SHOW.status, SHOW.kind)}<span class="kind">${esc(SHOW.year)}</span></p>
+        <h3>${esc(c.t)}</h3>
+        <p class="sh-sum">${esc(c.sum)}</p>
+        <p class="sh-links"><a class="btn primary" href="${esc(safeUrl(SHOW.link))}" rel="noopener">${esc(t.open)}</a> <a class="btn" href="${esc(safeUrl(SHOW.repo))}" rel="noopener">${esc(t.code)}</a></p>
+      </div>
+      <div class="sh-body"><p>${esc(c.d)}</p><p>${esc(c.d2)}</p><p class="e-tools">${tl(SHOW.tools)}</p></div>`;
+  }
 
   function renderFeature() {
     const t = UI[lang], c = FEATURE[lang], url = safeUrl(FEATURE.link);
@@ -271,7 +305,7 @@
       el.textContent = lang === "en" && EN[k] ? EN[k] : ES[k];
     });
     $("lang").textContent = lang === "en" ? "ES" : "EN";
-    renderFeature(); renderCases(); renderRest();
+    renderShow(); renderFeature(); renderCases(); renderRest();
     if (typeof paintThemeButton === "function") paintThemeButton();
   }
 
