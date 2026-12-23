@@ -21,3 +21,9 @@ Tipografías Archivo y Literata alojadas en `fonts/` (SIL Open Font License).
 - `_headers`: CSP estricta (solo recursos del propio sitio, sin estilos ni scripts en línea), HSTS, anti-iframe, nosniff, Referrer-Policy, Permissions-Policy.
 - Sin terceros: ni fuentes externas, ni analítica, ni cookies.
 - No publicar teléfono, dirección, documento de identidad, ni respuestas o flags de plataformas de entrenamiento.
+
+## Licencia
+El código está bajo la [licencia MIT](LICENSE): puedes usarlo, modificarlo y compartirlo si conservas el aviso de derechos y el texto de la licencia. Se entrega sin garantía.
+
+La licencia **no** cubre mis datos personales, los textos sobre mi formación y mi trabajo, ni la imagen `og-image.jpg`: si reutilizas el sitio, cámbialos por los tuyos.
+Las letras Archivo y Literata tienen su propia licencia, la SIL Open Font License ([Archivo](fonts/OFL-Archivo.txt), [Literata](fonts/OFL-Literata.txt)).
