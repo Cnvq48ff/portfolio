@@ -18,8 +18,8 @@ Concepto: fuente de luz alterna (ALS) de laboratorio forense. Dos temas: rojo y 
 Tipografías Archivo y Literata alojadas en `fonts/` (SIL Open Font License).
 
 ## Seguridad
-- `_headers`: CSP estricta (solo recursos del propio sitio, sin estilos ni scripts en línea), HSTS, anti-iframe, nosniff, Referrer-Policy, Permissions-Policy.
-- Sin terceros: ni fuentes externas, ni analítica, ni cookies.
+- `_headers`: CSP estricta (solo recursos del propio sitio y el contador de visitas, sin estilos ni scripts en línea), HSTS, anti-iframe, nosniff, Referrer-Policy, Permissions-Policy.
+- Sin fuentes externas, cookies ni rastreo. Solo un contador propio que suma visitas por día, sin datos de quien entra.
 - No publicar teléfono, dirección, documento de identidad, ni respuestas o flags de plataformas de entrenamiento.
 
 ## Licencia
