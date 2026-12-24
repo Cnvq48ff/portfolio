@@ -130,7 +130,6 @@
 
   const TIMELINE = [
     { when: "2024 – 2026", es: { t: "Tecnología en Criminalística (énfasis en informática forense)", w: "Universidad Sergio Arboleda", d: "Énfasis en forense digital, delitos informáticos, fraude digital y cadena de custodia." }, en: { t: "Criminalistics Technology (digital forensics focus)", w: "Universidad Sergio Arboleda", d: "Focus on digital forensics, cybercrime, digital fraud and chain of custody." } },
-    { when: "2024", es: { t: "Analista de datos", w: "Cyberabogado, 1 mes", d: "Análisis y organización de la información de casos para soporte legal, y elaboración de reportes y bitácoras técnicas." }, en: { t: "Data analyst", w: "Cyberabogado, 1 month", d: "Analysis and organization of case information for legal support, plus technical reports and logs." } },
     { when: "2021 – 2025", es: { t: "Formación en TI", w: "SENA y Progenios", d: "Controles de seguridad, redes, auditoría informática, protección de datos e ISO 27001." }, en: { t: "IT training", w: "SENA and Progenios", d: "Security controls, networking, IT auditing, data protection and ISO 27001." } },
   ];
 
