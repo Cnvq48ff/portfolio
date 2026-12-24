@@ -487,8 +487,38 @@ p { margin: 0; }
 
 /* ---------- proyecto principal ---------- */
 .show { display: grid; grid-template-columns: 5fr 6fr; gap: var(--gap); margin-bottom: clamp(3rem, 6vw, 5rem); }
-.sh-img { grid-column: 1 / -1; display: block; }
-.sh-img img { display: block; width: 100%; height: auto; }
+.sh-img { grid-column: 1 / -1; display: block; position: relative; overflow: hidden; container-type: inline-size; }
+.sh-img > img { display: block; width: 100%; height: auto; }
+/* La lámpara baja, descubre las marcas una por una y vuelve a subir: 6 s en bucle.
+   Capas de abajo arriba: imagen marcada, «o» sin marcar, texto sin marcar (tres franjas), hoja de día, tubo. */
+.lamp, .lamp > * { position: absolute; }
+.lamp { inset: 0; pointer-events: none; }
+.lp-day { inset: 0; width: 100%; height: 100%; animation: lp-day 6s infinite; }
+.lp-m { left: 7.34375%; top: 40.9375%; width: 78.125%; height: 40.3125%; }
+.lp-m1 { animation: lp-m1 6s infinite; }
+.lp-m2 { animation: lp-m2 6s infinite; }
+.lp-m3 { animation: lp-m3 6s infinite; }
+.lp-o { left: 20.078125%; top: 60.15625%; width: 4.6875%; height: 15.625%; animation: lp-o 6s infinite; }
+.lp-tube { left: -4%; top: -1cqw; width: 108%; height: 2cqw; border-radius: 1cqw; background: #fff; box-shadow: 0 0 2.3cqw .8cqw #d9c8ff, 0 0 8.6cqw 3.6cqw #8f63ff, 0 0 20cqw 8.6cqw rgb(143 99 255 / .55); animation: lp-tube 6s infinite; }
+@keyframes lp-day {
+  0%, 11.667% { clip-path: inset(-14% 0 0); animation-timing-function: cubic-bezier(.76, 0, .24, 1); }
+  31.667%, 81.667% { clip-path: inset(119% 0 0); animation-timing-function: cubic-bezier(.76, 0, .24, 1); }
+  96.667%, 100% { clip-path: inset(-14% 0 0); }
+}
+@keyframes lp-tube {
+  0%, 11.6% { transform: translateY(-7cqw); opacity: 0; }
+  11.667% { transform: translateY(-7cqw); opacity: 1; animation-timing-function: cubic-bezier(.76, 0, .24, 1); }
+  31.667% { transform: translateY(59.5cqw); opacity: 1; }
+  38%, 79% { transform: translateY(59.5cqw); opacity: 0; }
+  81.667% { transform: translateY(59.5cqw); opacity: 1; animation-timing-function: cubic-bezier(.76, 0, .24, 1); }
+  96.667% { transform: translateY(-7cqw); opacity: 1; }
+  96.7%, 100% { transform: translateY(-7cqw); opacity: 0; }
+}
+@keyframes lp-m1 { 0%, 34.2% { clip-path: inset(0 56% 50.2% 0); animation-timing-function: cubic-bezier(.25, 1, .5, 1); } 39.2%, 100% { clip-path: inset(0 56% 50.2% 44%); } }
+@keyframes lp-m2 { 0%, 39.2% { clip-path: inset(0 0 50.2% 43.5%); animation-timing-function: cubic-bezier(.25, 1, .5, 1); } 44.2%, 100% { clip-path: inset(0 0 50.2% 100%); } }
+@keyframes lp-m3 { 0%, 44.2% { clip-path: inset(49.6% 0 0 0); animation-timing-function: cubic-bezier(.25, 1, .5, 1); } 49.2%, 100% { clip-path: inset(49.6% 0 0 100%); } }
+@keyframes lp-o { 0%, 51.7% { opacity: 1; } 55%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .lamp { display: none; } }
 .show h3 { font-weight: 800; font-stretch: 116%; font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1; letter-spacing: -.03em; }
 .sh-sum { font: 600 1.2rem/1.35 var(--display); margin-top: .9rem; max-width: 28ch; }
 .sh-links { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.4rem; }

@@ -44,7 +44,7 @@
     es: { t: "Pilas con eso", sum: "Página gratuita que revisa mensajes sospechosos en Colombia.", d: "Pegas un mensaje o un enlace y muestra qué parece fraude o extorsión, incluso una letra cirílica escondida en la dirección de un banco. Las reglas corren en el navegador. La opinión de la IA es opcional, recibe el texto enmascarado y no puede bajar un riesgo.", d2: "Incluye Anzuelo, una herramienta de consola que saca IOCs de correos y SMS y los relaciona con MITRE ATT&CK.", alt: "Mensaje falso de un banco bajo una luz violeta. Brillan la amenaza de bloqueo, la petición de datos y el enlace, con una letra «o» marcada aparte." },
     en: { t: "Pilas con eso", sum: "A free site that checks suspicious messages in Colombia.", d: "Paste a message or link and it shows what looks like fraud or extortion, even a Cyrillic letter hidden in a bank's address. The rules run in the browser. The AI opinion is optional, gets masked text and can never lower a risk.", d2: "It includes Anzuelo, a command-line tool that extracts IOCs from emails and texts and maps them to MITRE ATT&CK.", alt: "A fake bank text under violet light. The threat, the request for data and the link glow, with one letter o marked on its own." },
     tools: ["JavaScript", "Python", "MITRE ATT&CK", "OWASP LLM Top 10", "Cloudflare Workers"],
-    img: "pilas-con-eso.webp", link: "https://pilasconeso.pages.dev", repo: "https://github.com/Cnvq48ff/anzuelo",
+    img: "pilas-con-eso.webp", lamp: true, link: "https://pilasconeso.pages.dev", repo: "https://github.com/Cnvq48ff/anzuelo",
   };
 
   const CASES = [
@@ -213,10 +213,13 @@
   const tl = (arr) => arr.map((x) => esc(typeof x === "string" ? x : x[lang])).join(", ");
   const badge = (t, st, kind) => `<span class="status s-${st}">${esc(t[st])}</span>${kind ? `<span class="kind">${esc(t[kind])}</span>` : ""}`;
 
+  // Lámpara en bucle sobre la imagen del proyecto (tiempos en styles.css). Solo adorno: sin animación queda la imagen fija.
+  const LAMP = `<span class="lamp" aria-hidden="true"><img class="lp-o" src="pilas-o.webp" alt="">${[1, 2, 3].map((n) => `<img class="lp-m lp-m${n}" src="pilas-sin-marcas.webp" alt="">`).join("")}<img class="lp-day" src="pilas-dia.webp" alt=""><span class="lp-tube"></span></span>`;
+
   function renderShow() {
     const t = UI[lang], c = SHOW[lang];
     $("show").innerHTML = `
-      <a class="sh-img" href="${esc(safeUrl(SHOW.link))}" rel="noopener"><img src="${esc(SHOW.img)}" width="1280" height="640" alt="${esc(c.alt)}"></a>
+      <a class="sh-img" href="${esc(safeUrl(SHOW.link))}" rel="noopener"><img src="${esc(SHOW.img)}" width="1280" height="640" alt="${esc(c.alt)}">${SHOW.lamp ? LAMP : ""}</a>
       <div class="sh-head">
         <p class="f-meta">${badge(t, SHOW.status, SHOW.kind)}<span class="kind">${esc(SHOW.year)}</span></p>
         <h3>${esc(c.t)}</h3>
